@@ -19,22 +19,26 @@ export default function FilterChipGroup({
 
   return (
     <div>
-      <p className="text-[14px] font-medium text-slate-400 mb-2">{label}</p>
+      <p className="text-[13px] font-medium text-muted mb-2.5">{label}</p>
       <div className="flex flex-wrap gap-2">
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            onClick={() => toggle(option.value)}
-            className={`px-2 py-1 text-[10px] rounded-xl border cursor-pointer ${
-              selected.includes(option.value)
-                ? 'border-accent bg-accent/10 text-accent'
-                : 'border-line text-slate-500 hover:border-accent/40'
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
+        {options.map((option) => {
+          const active = selected.includes(option.value);
+          return (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={active}
+              onClick={() => toggle(option.value)}
+              className={`px-3.5 py-1.5 text-[13px] font-medium rounded-full border cursor-pointer transition-colors ${
+                active
+                  ? 'bg-accent text-white border-accent'
+                  : 'bg-soft text-ink border-transparent hover:bg-[#e8e8ed]'
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

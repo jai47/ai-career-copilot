@@ -103,101 +103,117 @@ export default function Opportunities() {
         </div>
       )}
 
-      <aside
-        data-coach-id="jobs-filters"
-        className="sophisticated-card p-6 grid gap-5 sm:grid-cols-2 text-[14px]"
-      >
-        <FilterChipGroup
-          label="Countries"
-          options={countryOptions}
-          selected={multiFilters.countries}
-          onChange={(countries) => setMultiFilters((f) => ({ ...f, countries }))}
-        />
-        <FilterChipGroup
-          label="Visa status"
-          options={visaOptions}
-          selected={multiFilters.visa_statuses}
-          onChange={(visa_statuses) => setMultiFilters((f) => ({ ...f, visa_statuses }))}
-        />
-        <FilterChipGroup
-          label="Archetype"
-          options={archetypeOptions}
-          selected={multiFilters.archetypes}
-          onChange={(archetypes) => setMultiFilters((f) => ({ ...f, archetypes }))}
-        />
-        <FilterChipGroup
-          label="Classification"
-          options={classificationOptions}
-          selected={multiFilters.classifications}
-          onChange={(classifications) => setMultiFilters((f) => ({ ...f, classifications }))}
-        />
-        <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
-            Min score: {filters.min_score ?? 0}
+      <aside data-coach-id="jobs-filters" className="sophisticated-card p-6 md:p-7 space-y-6">
+        <div className="space-y-5">
+          <FilterChipGroup
+            label="Countries"
+            options={countryOptions}
+            selected={multiFilters.countries}
+            onChange={(countries) => setMultiFilters((f) => ({ ...f, countries }))}
+          />
+          <FilterChipGroup
+            label="Archetype"
+            options={archetypeOptions}
+            selected={multiFilters.archetypes}
+            onChange={(archetypes) => setMultiFilters((f) => ({ ...f, archetypes }))}
+          />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <FilterChipGroup
+              label="Visa status"
+              options={visaOptions}
+              selected={multiFilters.visa_statuses}
+              onChange={(visa_statuses) => setMultiFilters((f) => ({ ...f, visa_statuses }))}
+            />
+            <FilterChipGroup
+              label="Classification"
+              options={classificationOptions}
+              selected={multiFilters.classifications}
+              onChange={(classifications) => setMultiFilters((f) => ({ ...f, classifications }))}
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-line pt-6 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,1.35fr)] lg:items-end">
+          <div>
+            <div className="flex items-baseline gap-2 mb-2">
+              <label htmlFor="min-score" className="text-[13px] font-medium text-muted">
+                Min score
+              </label>
+              <span className="text-[13px] font-medium tabular-nums text-ink">
+                {filters.min_score ?? 0}
+              </span>
+            </div>
+            <div className="h-11 flex items-center px-0.5">
+              <input
+                id="min-score"
+                type="range"
+                min={0}
+                max={100}
+                value={Number(filters.min_score ?? 0)}
+                onChange={(e) => setFilters((f) => ({ ...f, min_score: Number(e.target.value) }))}
+                className="w-full accent-accent"
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="min-salary" className="text-[13px] font-medium text-muted block mb-2">
+              Min USD salary (k)
+            </label>
+            <input
+              id="min-salary"
+              type="number"
+              min={0}
+              placeholder="e.g. 80"
+              value={filters.min_salary_usd ? String(Math.round(Number(filters.min_salary_usd) / 1000)) : ''}
+              onChange={(e) =>
+                setFilters((f) => ({
+                  ...f,
+                  min_salary_usd: e.target.value ? Number(e.target.value) * 1000 : undefined,
+                }))
+              }
+              className="w-full px-3 py-2.5 text-[14px]"
+            />
+          </div>
+          <div>
+            <p className="text-[13px] font-medium text-muted mb-2">Posted</p>
+            <div className="flex items-center gap-2">
+              <input
+                type="date"
+                aria-label="Posted from"
+                value={String(filters.date_from ?? '')}
+                onChange={(e) => setFilters((f) => ({ ...f, date_from: e.target.value || undefined }))}
+                className="min-w-0 flex-1 px-3 py-2.5 text-[14px]"
+              />
+              <span className="text-muted text-[13px] shrink-0" aria-hidden>
+                –
+              </span>
+              <input
+                type="date"
+                aria-label="Posted to"
+                value={String(filters.date_to ?? '')}
+                onChange={(e) => setFilters((f) => ({ ...f, date_to: e.target.value || undefined }))}
+                className="min-w-0 flex-1 px-3 py-2.5 text-[14px]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <label className="flex items-center gap-2.5 text-[14px] text-ink cursor-pointer">
+            <input
+              type="checkbox"
+              checked={Boolean(filters.exclude_suspicious)}
+              onChange={(e) =>
+                setFilters((f) => ({ ...f, exclude_suspicious: e.target.checked || undefined }))
+              }
+              className="h-4 w-4 accent-accent"
+            />
+            Hide suspicious listings
           </label>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={Number(filters.min_score ?? 0)}
-            onChange={(e) => setFilters((f) => ({ ...f, min_score: Number(e.target.value) }))}
-            className="w-full accent-accent"
-          />
+          <button type="button" onClick={applyFilters} className="ui-btn-primary cursor-pointer">
+            Apply filters
+          </button>
         </div>
-        <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
-            Min USD salary (k)
-          </label>
-          <input
-            type="number"
-            min={0}
-            placeholder="e.g. 80"
-            value={filters.min_salary_usd ? String(Math.round(Number(filters.min_salary_usd) / 1000)) : ''}
-            onChange={(e) =>
-              setFilters((f) => ({
-                ...f,
-                min_salary_usd: e.target.value ? Number(e.target.value) * 1000 : undefined,
-              }))
-            }
-            className="w-full bg-canvas border border-line rounded-xl px-2 py-1.5"
-          />
-        </div>
-        <label className="flex items-center gap-2 text-xs cursor-pointer sm:col-span-2">
-          <input
-            type="checkbox"
-            checked={Boolean(filters.exclude_suspicious)}
-            onChange={(e) =>
-              setFilters((f) => ({ ...f, exclude_suspicious: e.target.checked || undefined }))
-            }
-            className="accent-accent"
-          />
-          Hide suspicious listings
-        </label>
-        <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">From</label>
-          <input
-            type="date"
-            value={String(filters.date_from ?? '')}
-            onChange={(e) => setFilters((f) => ({ ...f, date_from: e.target.value || undefined }))}
-            className="w-full bg-canvas border border-line rounded-xl px-2 py-1.5"
-          />
-        </div>
-        <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">To</label>
-          <input
-            type="date"
-            value={String(filters.date_to ?? '')}
-            onChange={(e) => setFilters((f) => ({ ...f, date_to: e.target.value || undefined }))}
-            className="w-full bg-canvas border border-line rounded-xl px-2 py-1.5"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={applyFilters}
-          className="sm:col-span-2 self-end py-2 bg-accent hover:bg-accent-hover text-white text-[14px] font-medium rounded-full px-5 py-2.5 cursor-pointer"
-        >
-          Apply filters
-        </button>
       </aside>
 
       <div data-coach-id="jobs-list" className="grid lg:grid-cols-2 gap-6">
