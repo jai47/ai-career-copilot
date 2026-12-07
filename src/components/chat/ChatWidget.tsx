@@ -277,7 +277,7 @@ export function ChatPanel({ compact = false, onClose, className = '' }: ChatPane
                 <div
                   className={`px-4 py-2.5 text-[14px] leading-relaxed tracking-[-0.01em] ${
                     m.role === 'user'
-                      ? 'bg-ink text-white rounded-[18px] rounded-br-md'
+                      ? 'bg-accent text-white rounded-[18px] rounded-br-md'
                       : 'bg-soft text-ink rounded-[18px] rounded-bl-md border border-line'
                   }`}
                 >
@@ -365,7 +365,7 @@ export default function ChatWidget() {
           onClick={() => setOpen((v) => !v)}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full bg-ink text-white shadow-[0_12px_32px_rgba(0,0,0,0.22)] flex items-center justify-center"
+          className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full bg-accent text-white shadow-[0_12px_32px_rgba(0,0,0,0.22)] flex items-center justify-center"
           aria-label={open ? 'Close coach' : 'Open coach'}
         >
           {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}

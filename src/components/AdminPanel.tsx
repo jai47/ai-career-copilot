@@ -224,7 +224,7 @@ export default function AdminPanel() {
               type="button"
               disabled={busy}
               onClick={saveRates}
-              className="mt-2 px-4 py-2 rounded-xl bg-ink text-white text-sm disabled:opacity-50"
+              className="mt-2 px-4 py-2 rounded-xl bg-accent text-white text-sm disabled:opacity-50"
             >
               Save rates
             </button>
@@ -405,7 +405,7 @@ export default function AdminPanel() {
                       type="button"
                       disabled={busy}
                       onClick={grant}
-                      className="px-4 py-2 rounded-xl bg-ink text-white text-sm disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-accent text-white text-sm disabled:opacity-50"
                     >
                       Add
                     </button>
@@ -433,7 +433,7 @@ export default function AdminPanel() {
                       onClick={() =>
                         setConfirmAdmin({ makeAdmin: true, email: detail.email })
                       }
-                      className="px-3 py-2 text-sm rounded-xl bg-ink text-white disabled:opacity-50"
+                      className="px-3 py-2 text-sm rounded-xl bg-accent text-white disabled:opacity-50"
                     >
                       Make admin
                     </button>
@@ -484,7 +484,7 @@ export default function AdminPanel() {
                 type="button"
                 disabled={busy}
                 onClick={applyAdminChange}
-                className="px-3 py-2 text-sm rounded-xl bg-ink text-white disabled:opacity-50"
+                className="px-3 py-2 text-sm rounded-xl bg-accent text-white disabled:opacity-50"
               >
                 {confirmAdmin.makeAdmin ? 'Make admin' : 'Remove admin'}
               </button>

@@ -39,22 +39,22 @@ function PeriodReport({ title, period }: { title: string; period: SkillGapPeriod
       <div className="flex flex-wrap justify-between gap-2">
         <h3 className="text-xs font-mono uppercase tracking-widest text-accent">{title}</h3>
         {period.period_start && period.period_end && (
-          <span className="text-[10px] font-mono text-slate-400">
+          <span className="text-[10px] font-mono text-muted">
             {period.period_start} → {period.period_end}
           </span>
         )}
       </div>
       {period.total_jobs_analysed != null && (
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           Jobs analysed: {period.total_jobs_analysed}
         </p>
       )}
       {!skills.length ? (
-        <p className="text-xs text-slate-400">No missing skills ranked for this period.</p>
+        <p className="text-xs text-muted">No missing skills ranked for this period.</p>
       ) : (
         <table className="w-full text-xs font-mono">
           <thead>
-            <tr className="text-slate-400 border-b border-line">
+            <tr className="text-muted border-b border-line">
               <th className="text-left py-2">Skill</th>
               <th className="text-right py-2">Job count</th>
               <th className="text-right py-2">Avg score</th>

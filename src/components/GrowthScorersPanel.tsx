@@ -61,7 +61,7 @@ export default function GrowthScorersPanel() {
           type="button"
           onClick={() => setTab('training')}
           className={`inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-medium rounded-full ${
-            tab === 'training' ? 'bg-ink text-white' : 'border border-line text-muted'
+            tab === 'training' ? 'bg-accent text-white' : 'border border-line text-muted'
           }`}
         >
           <BookOpen className="w-4 h-4" strokeWidth={1.75} /> Course / cert
@@ -70,7 +70,7 @@ export default function GrowthScorersPanel() {
           type="button"
           onClick={() => setTab('project')}
           className={`inline-flex items-center gap-1.5 px-4 py-2 text-[14px] font-medium rounded-full ${
-            tab === 'project' ? 'bg-ink text-white' : 'border border-line text-muted'
+            tab === 'project' ? 'bg-accent text-white' : 'border border-line text-muted'
           }`}
         >
           <FolderKanban className="w-4 h-4" strokeWidth={1.75} /> Portfolio project

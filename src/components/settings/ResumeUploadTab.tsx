@@ -101,16 +101,16 @@ export default function ResumeUploadTab() {
         <div className="sophisticated-card p-6 rounded-xl space-y-3 text-xs">
           <p className="text-[14px] font-medium text-accent">Parse results</p>
           <p>
-            <span className="text-slate-400">File:</span> {result.filename}
+            <span className="text-muted">File:</span> {result.filename}
           </p>
           {result.experience_years != null && (
             <p>
-              <span className="text-slate-400">Experience:</span> {result.experience_years} years
+              <span className="text-muted">Experience:</span> {result.experience_years} years
             </p>
           )}
           {result.skills.length > 0 && (
             <div>
-              <p className="text-slate-400 mb-1">Skills</p>
+              <p className="text-muted mb-1">Skills</p>
               <div className="flex flex-wrap gap-1">
                 {result.skills.map((s) => (
                   <span key={s} className="px-2 py-0.5 bg-soft border border-line rounded-xl">
@@ -122,17 +122,17 @@ export default function ResumeUploadTab() {
           )}
           {result.previous_titles.length > 0 && (
             <p>
-              <span className="text-slate-400">Titles:</span> {result.previous_titles.join(', ')}
+              <span className="text-muted">Titles:</span> {result.previous_titles.join(', ')}
             </p>
           )}
           {result.education.length > 0 && (
             <p>
-              <span className="text-slate-400">Education:</span> {result.education.join(', ')}
+              <span className="text-muted">Education:</span> {result.education.join(', ')}
             </p>
           )}
           {result.languages.length > 0 && (
             <p>
-              <span className="text-slate-400">Languages:</span> {result.languages.join(', ')}
+              <span className="text-muted">Languages:</span> {result.languages.join(', ')}
             </p>
           )}
         </div>

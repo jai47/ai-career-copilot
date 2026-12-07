@@ -130,7 +130,7 @@ export default function NetworkOutreachPanel({
           <h4 className="text-xs font-mono uppercase tracking-wider text-accent">
             LinkedIn outreach
           </h4>
-          <p className="text-[10px] text-slate-400 mt-1">
+          <p className="text-[10px] text-muted mt-1">
             We draft and track. You send the connection request on LinkedIn yourself — safest for a
             multi-user SaaS (no LinkedIn login stored on our servers). Target: {title} @ {company}.
           </p>
@@ -156,7 +156,7 @@ export default function NetworkOutreachPanel({
 
       <div className="grid sm:grid-cols-2 gap-3">
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Person name
           </label>
           <input
@@ -167,7 +167,7 @@ export default function NetworkOutreachPanel({
           />
         </div>
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             LinkedIn profile URL
           </label>
           <input
@@ -178,7 +178,7 @@ export default function NetworkOutreachPanel({
           />
         </div>
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Role
           </label>
           <select
@@ -194,7 +194,7 @@ export default function NetworkOutreachPanel({
           </select>
         </div>
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Note style
           </label>
           <select
@@ -332,7 +332,7 @@ function ContactRow({
           type="button"
           disabled={busy}
           onClick={onDelete}
-          className="text-slate-400 hover:text-red-600 cursor-pointer disabled:opacity-50"
+          className="text-muted hover:text-red-600 cursor-pointer disabled:opacity-50"
           aria-label="Delete contact"
         >
           <Trash2 className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ function ContactRow({
         placeholder="Generate a connection note (max 300 characters)…"
         className="w-full bg-surface border border-line rounded-xl px-2 py-2 text-xs resize-y"
       />
-      <p className="text-[9px] font-mono text-slate-400 text-right">{charCount}/300</p>
+      <p className="text-[9px] font-mono text-muted text-right">{charCount}/300</p>
 
       <div className="flex flex-wrap gap-1.5">
         <button

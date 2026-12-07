@@ -40,18 +40,18 @@ export default function CoverLetterAnglesTab() {
     }
   };
 
-  if (!profile) return <p className="text-xs text-slate-400">Loading…</p>;
+  if (!profile) return <p className="text-xs text-muted">Loading…</p>;
 
   return (
     <form onSubmit={handleSave} className="space-y-4 max-w-2xl">
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         Default prompts used when generating cover letters on approve. One LLM call per generation.
       </p>
       {message && <p className="text-xs text-emerald-700">{message}</p>}
       {error && <p className="text-xs text-red-600">{error}</p>}
       {ANGLE_FIELDS.map(({ key, label }) => (
         <div key={key}>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             {label}
           </label>
           <textarea

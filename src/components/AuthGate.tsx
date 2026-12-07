@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'motion/react';
 import { Lock, Mail, User } from 'lucide-react';
 import { login, register } from '../api/auth';
@@ -77,6 +77,9 @@ export default function AuthGate() {
     >
       <div className="w-full max-w-[420px]">
         <div className="text-center mb-10">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white mb-5" aria-hidden>
+            <span className="text-[15px] font-semibold tracking-[-0.03em]">C</span>
+          </span>
           <p className="text-[12px] font-medium tracking-[0.08em] uppercase text-muted mb-4">
             Career Copilot
           </p>
@@ -97,24 +100,25 @@ export default function AuthGate() {
           )}
         </div>
 
-        <div className="bg-surface border border-line rounded-[20px] p-8 sm:p-9">
+        <div className="sophisticated-card p-8 sm:p-9">
           {error && (
-            <div className="mb-5 bg-[#fff2f2] border border-[#f5c2c2] text-[#b00020] text-[14px] px-4 py-3 rounded-[12px] text-center">
+            <div role="alert" className="mb-5 bg-danger-soft border border-danger/20 text-danger text-[14px] px-4 py-3 rounded-[12px]">
               {error}
             </div>
           )}
 
           {mode === 'register' ? (
             <form className="space-y-4" onSubmit={handleRegister}>
-              <Field label="Name" icon={User} value={name} onChange={setName} required />
-              <Field label="Email" icon={Mail} value={email} onChange={setEmail} type="email" required />
-              <Field label="Password" icon={Lock} value={password} onChange={setPassword} type="password" required />
+              <Field label="Name" icon={User} value={name} onChange={setName} autoComplete="name" required />
+              <Field label="Email" icon={Mail} value={email} onChange={setEmail} type="email" autoComplete="email" required />
+              <Field label="Password" icon={Lock} value={password} onChange={setPassword} type="password" autoComplete="new-password" required />
               <Field
                 label="Confirm password"
                 icon={Lock}
                 value={confirmPassword}
                 onChange={setConfirmPassword}
                 type="password"
+                autoComplete="new-password"
                 required
               />
               <SubmitButton loading={submitting} label="Continue" />
@@ -129,8 +133,8 @@ export default function AuthGate() {
             </form>
           ) : (
             <form className="space-y-4" onSubmit={handleLogin}>
-              <Field label="Email" icon={Mail} value={email} onChange={setEmail} type="email" required />
-              <Field label="Password" icon={Lock} value={password} onChange={setPassword} type="password" required />
+              <Field label="Email" icon={Mail} value={email} onChange={setEmail} type="email" autoComplete="email" required />
+              <Field label="Password" icon={Lock} value={password} onChange={setPassword} type="password" autoComplete="current-password" required />
               <SubmitButton loading={submitting} label="Continue" />
               <ToggleLink
                 text="New here?"
@@ -155,6 +159,7 @@ function Field({
   onChange,
   type = 'text',
   required,
+  autoComplete,
 }: {
   label: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
@@ -162,20 +167,24 @@ function Field({
   onChange: (v: string) => void;
   type?: string;
   required?: boolean;
+  autoComplete?: string;
 }) {
+  const id = useId();
   return (
     <div className="space-y-1.5">
-      <label className="text-[13px] font-medium text-muted block px-0.5">{label}</label>
+      <label htmlFor={id} className="text-[13px] font-medium text-ink block px-0.5">{label}</label>
       <div className="relative flex items-center">
         <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-          <Icon className="h-4 w-4 text-[#aeaeb2]" strokeWidth={1.75} />
+          <Icon className="h-4 w-4 text-muted" strokeWidth={1.75} aria-hidden />
         </div>
         <input
+          id={id}
           type={type}
           required={required}
+          autoComplete={autoComplete}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="block w-full rounded-[12px] bg-soft border border-line focus:border-accent py-3 pl-10 pr-3 text-[15px] text-ink outline-none"
+          className="block w-full rounded-[12px] bg-surface border border-line focus:border-accent py-2.5 pl-10 pr-3 text-[15px] text-ink"
         />
       </div>
     </div>
@@ -187,7 +196,7 @@ function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
     <button
       type="submit"
       disabled={loading}
-      className="w-full mt-2 rounded-full bg-accent hover:bg-accent-hover disabled:opacity-50 py-3 px-4 text-[15px] font-medium text-white transition-colors cursor-pointer"
+      className="ui-btn-primary w-full mt-2 py-3"
     >
       {loading ? 'Please wait…' : label}
     </button>

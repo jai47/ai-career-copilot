@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ProfileTab from './settings/ProfileTab';
+import ApplyProfileCard from './ApplyProfileCard';
 import ResumeUploadTab from './settings/ResumeUploadTab';
 import BlacklistsTab from './settings/BlacklistsTab';
 import LLMStatusTab from './settings/LLMStatusTab';
@@ -35,8 +36,8 @@ export default function Settings() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2 text-[14px] font-medium rounded-full cursor-pointer transition-colors ${
               activeTab === tab.id
-                ? 'bg-ink text-white'
-                : 'text-muted hover:text-ink bg-surface border border-line'
+                ? 'bg-accent text-white'
+                : 'text-muted hover:text-accent hover:bg-accent-soft bg-surface border border-line'
             }`}
           >
             {tab.label}
@@ -46,7 +47,7 @@ export default function Settings() {
 
       <div
         data-coach-id="settings-panel"
-        className="bg-surface border border-line rounded-[18px] p-6 md:p-8"
+        className="sophisticated-card p-6 md:p-8"
       >
         {activeTab === 'profile' && <ProfileTab />}
         {activeTab === 'resume' && <ResumeUploadTab />}
@@ -56,6 +57,7 @@ export default function Settings() {
         {activeTab === 'llm' && <LLMStatusTab />}
         {activeTab === 'skillgap' && <SkillGapTab />}
       </div>
+      {activeTab === 'profile' && <ApplyProfileCard />}
     </div>
   );
 }

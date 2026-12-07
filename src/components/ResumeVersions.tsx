@@ -166,7 +166,7 @@ export default function ResumeVersions() {
             onClick={() => setSelectedId(v.id)}
             className={`px-4 py-2 text-[14px] font-medium rounded-full border cursor-pointer transition-colors ${
               (selected?.id ?? versions.data![0].id) === v.id
-                ? 'border-ink bg-ink text-white'
+                ? 'border-ink bg-accent text-white'
                 : 'border-line hover:bg-soft text-ink'
             }`}
           >
@@ -289,7 +289,7 @@ export default function ResumeVersions() {
             <button
               type="button"
               onClick={handleResetView}
-              className="inline-flex items-center gap-2 px-4 py-2 border border-line text-slate-600 text-[14px] font-medium rounded-xl cursor-pointer hover:border-accent/40"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-line text-muted text-[14px] font-medium rounded-xl cursor-pointer hover:border-accent/40"
             >
               <RotateCcw className="w-4 h-4" />
               Reset view

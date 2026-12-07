@@ -56,7 +56,7 @@ export default function NetworkingAgentPanel() {
         <h3 className="section-label flex items-center gap-2">
           <Bot className="w-4 h-4" /> AI Networking Agent
         </h3>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-muted">
           Auto-sequences connect → follow-up → nudge drafts until you mark a reply. You (or the
           Chrome extension) still click Send on LinkedIn.
         </p>
@@ -70,11 +70,11 @@ export default function NetworkingAgentPanel() {
             Process due actions
           </button>
         </div>
-        {data?.tip && <p className="text-[10px] text-slate-400">{data.tip}</p>}
+        {data?.tip && <p className="text-[10px] text-muted">{data.tip}</p>}
         {error && <p className="text-xs text-red-600">{error}</p>}
 
         <div className="text-xs space-y-2">
-          <p className="text-slate-500">
+          <p className="text-muted">
             Enrolled {data?.enrolled.length ?? 0} · Ready {data?.ready_to_send.length ?? 0} · Upcoming{' '}
             {data?.upcoming.length ?? 0}
           </p>
@@ -83,7 +83,7 @@ export default function NetworkingAgentPanel() {
               <p className="text-ink">
                 {item.contact.person_name} · {item.action_type}
               </p>
-              <p className="text-slate-600 whitespace-pre-wrap">{item.message}</p>
+              <p className="text-muted whitespace-pre-wrap">{item.message}</p>
               <div className="flex flex-wrap gap-2">
                 <a
                   href={item.linkedin_url}
@@ -95,7 +95,7 @@ export default function NetworkingAgentPanel() {
                 </a>
                 <button
                   type="button"
-                  className="text-[13px] font-medium text-slate-500"
+                  className="text-[13px] font-medium text-muted"
                   onClick={() => void navigator.clipboard.writeText(item.message || '')}
                 >
                   Copy
@@ -125,7 +125,7 @@ export default function NetworkingAgentPanel() {
               key={c.id}
               className="flex flex-wrap items-center justify-between gap-2 border border-line px-2 py-1"
             >
-              <span className="text-slate-700">
+              <span className="text-ink">
                 {c.person_name} · {c.agent_step || '—'} · nudges {c.nudge_count}
               </span>
               {token && (
@@ -191,7 +191,7 @@ export default function NetworkingAgentPanel() {
         {conversation && (
           <ul className="space-y-2 text-xs">
             {conversation.intent && (
-              <p className="text-slate-400">Intent: {conversation.intent}</p>
+              <p className="text-muted">Intent: {conversation.intent}</p>
             )}
             {conversation.drafts.map((d) => (
               <li key={d.tone + d.body.slice(0, 12)} className="border border-line bg-soft p-2">

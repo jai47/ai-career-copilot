@@ -63,7 +63,7 @@ export default function MessagePackPanel({ applicationId }: MessagePackPanelProp
       <h3 className="section-label flex items-center gap-2">
         <MessageSquare className="w-4 h-4" /> Message Pack / Sequences
       </h3>
-      <p className="text-[11px] text-slate-400">
+      <p className="text-[11px] text-muted">
         Connect, day-7/14 follow-ups, referral, thank-you, and nudge drafts. Copy and send yourself.
       </p>
       <button
@@ -87,7 +87,7 @@ export default function MessagePackPanel({ applicationId }: MessagePackPanelProp
                 <button
                   type="button"
                   onClick={() => void copyBody(m.key, m.body)}
-                  className="inline-flex items-center gap-1 text-slate-500"
+                  className="inline-flex items-center gap-1 text-muted"
                 >
                   <Copy className="w-3 h-3" />
                   {copiedKey === m.key ? 'Copied' : 'Copy'}

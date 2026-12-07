@@ -42,12 +42,130 @@ export interface UserProfileResponse {
   parsed_skills: string[];
   has_active_resume: boolean;
   score_warning_threshold: number;
+  watched_companies: string[];
+  alert_min_score: number;
+  alert_webhook_url: string | null;
   cover_letter_angles: Record<string, string>;
   notify_digest_email: boolean;
   notify_followup_email: boolean;
   is_admin?: boolean;
   token_balance?: number;
   preferred_llm_provider?: string | null;
+}
+
+export interface ApplyProfile {
+  full_name: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  linkedin_url: string;
+  website: string;
+  city: string;
+  country: string;
+  years_experience: number | null;
+}
+
+export interface ApplyProfileUpdate {
+  phone?: string | null;
+  linkedin_url?: string | null;
+  website?: string | null;
+  city?: string | null;
+  country?: string | null;
+}
+
+export interface ReferralMatch {
+  person_name: string;
+  company: string;
+  title: string | null;
+  linkedin_url: string;
+  message_draft: string;
+}
+
+export interface ReferralImportResponse {
+  parsed: number;
+  matched: number;
+  skipped: number;
+  contacts: ReferralMatch[];
+}
+
+export interface InboxIngestResponse {
+  classification: string | null;
+  company: string | null;
+  application_id: string | null;
+  updated: boolean;
+  status: string | null;
+  message: string;
+}
+
+export interface FeatureFlags {
+  recruiter_mode: boolean;
+}
+
+export interface DiscoverableSettings {
+  discoverable: boolean;
+  hidden_from: string[];
+}
+
+export interface CandidateIntro {
+  id: string;
+  org_name: string;
+  role_title: string;
+  salary_min: number | null;
+  salary_max: number | null;
+  salary_currency: string | null;
+  location: string | null;
+  status: string;
+}
+
+export interface OrgSummary {
+  id: string;
+  name: string;
+}
+
+export interface RecruiterRole {
+  id: string;
+  title: string;
+  must_have_skills: string[];
+  nice_to_have_skills: string[];
+  location: string | null;
+  experience_min: number | null;
+  salary_min: number | null;
+  salary_max: number | null;
+  salary_currency: string | null;
+}
+
+export interface PoolResumeSummary {
+  id: string;
+  label: string;
+  skills: string[];
+}
+
+export interface ShortlistCandidate {
+  source: string;
+  id: string;
+  label: string;
+  email: string | null;
+  intro_status: string;
+  semantic_score: number;
+  overall: number;
+  skill_score: number;
+  nice_score: number;
+  experience_score: number;
+  location_score: number;
+  salary_score: number;
+  matched_skills: string[];
+  missing_skills: string[];
+  matched_nice_skills: string[];
+}
+
+export interface Shortlist {
+  role_id: string;
+  title: string;
+  salary_min: number | null;
+  salary_max: number | null;
+  salary_currency: string | null;
+  candidates: ShortlistCandidate[];
 }
 
 export interface UserProfileUpdate {
@@ -61,6 +179,9 @@ export interface UserProfileUpdate {
   salary_currency?: string | null;
   years_experience?: number | null;
   score_warning_threshold?: number | null;
+  watched_companies?: string[] | null;
+  alert_min_score?: number | null;
+  alert_webhook_url?: string | null;
   cover_letter_angles?: Record<string, string> | null;
   notify_digest_email?: boolean | null;
   notify_followup_email?: boolean | null;
@@ -149,10 +270,12 @@ export interface OpportunitySummary {
   score_country_pref: number | null;
   score_remote_pref: number | null;
   score_fit: number | null;
+  fit_reasoning: string | null;
   user_feedback: string | null;
   digest_date: string | null;
   created_at: string | null;
   url: string | null;
+  posted_at: string | null;
   is_stale: boolean;
   archetype: string | null;
   salary: SalaryInfo | null;
@@ -894,10 +1017,48 @@ export interface OfferCompareRow {
   title: string;
   status: string;
   salary_display: string | null;
+  salary_min: number | null;
+  salary_max: number | null;
+  salary_currency: string | null;
+  entered_base: number | null;
+  entered_bonus: number | null;
+  entered_equity: string | null;
+  entered_currency: string | null;
   remote_type: string | null;
   country: string | null;
   visa_mentioned: boolean;
   notes: string | null;
+}
+
+export interface OfferTerms {
+  base_annual: number | null;
+  bonus_annual: number | null;
+  equity_notes: string | null;
+  currency: string;
+}
+
+export interface OfferTermsResponse extends OfferTerms {
+  application_id: string;
+}
+
+export interface MockTurnRequest {
+  question_index: number;
+  answer: string;
+}
+
+export interface MockTurnResponse {
+  application_id: string;
+  company: string;
+  title: string;
+  question: string;
+  question_index: number;
+  question_count: number;
+  feedback: string;
+  score: number;
+  stronger_version: string;
+  next_question: string | null;
+  next_index: number | null;
+  done: boolean;
 }
 
 export interface OfferCompareResponse {

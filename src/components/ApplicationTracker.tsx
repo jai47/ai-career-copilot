@@ -32,6 +32,7 @@ import MessagePackPanel from './MessagePackPanel';
 import InterviewPackPanel from './InterviewPackPanel';
 import ReplyCoachPanel from './ReplyCoachPanel';
 import StageTimeline from './StageTimeline';
+import InboxPaste from './InboxPaste';
 
 const COLUMN_LABELS: Record<ApplicationStatus, string> = {
   approved: 'Approved',
@@ -92,32 +93,32 @@ function AppCard({
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-ink truncate">{app.title}</p>
-          <p className="text-[10px] text-accent truncate">{app.company}</p>
-          <div className="flex items-center gap-1 mt-1">
+          <p className="text-[13px] font-medium text-ink truncate">{app.title}</p>
+          <p className="text-[12px] text-muted truncate">{app.company}</p>
+          <div className="flex items-center gap-1.5 mt-1.5">
             <GradeChip score={app.overall_score} />
             {app.overall_score != null && (
-              <span className="text-[9px] font-mono text-slate-400">
+              <span className="text-[12px] tabular-nums text-muted">
                 {app.overall_score.toFixed(0)}
               </span>
             )}
           </div>
           {app.overall_score != null && app.overall_score < scoreThreshold && (
-            <p className="text-[8px] text-amber-300/90 mt-0.5">Low match</p>
+            <p className="text-[12px] font-medium text-warn mt-1">Low match</p>
           )}
           {app.sub_status && app.status === 'interviewing' && (
-            <p className="text-[8px] font-mono uppercase text-violet-300/90 mt-0.5">
+            <p className="text-[12px] text-muted mt-1">
               {app.sub_status.replace(/_/g, ' ')}
               {app.time_in_stage_days != null && ` · ${app.time_in_stage_days}d`}
             </p>
           )}
           {app.cover_letter_status && (
-            <p className="text-[8px] font-mono uppercase text-sky-300/90 mt-0.5">
+            <p className="text-[12px] text-muted mt-1">
               Letter: {app.cover_letter_status}
             </p>
           )}
           {(app.is_follow_up_overdue || app.is_second_follow_up_overdue) && (
-            <p className="text-[9px] text-amber-300 flex items-center gap-1 mt-1">
+            <p className="text-[12px] font-medium text-warn flex items-center gap-1 mt-1">
               <AlertTriangle className="w-3 h-3" /> Follow-up overdue
             </p>
           )}
@@ -152,7 +153,7 @@ function AppCard({
                   e.stopPropagation();
                   onRemove();
                 }}
-                className="p-0.5 ml-auto text-slate-400 hover:text-red-600 cursor-pointer disabled:opacity-50"
+                className="p-0.5 ml-auto text-muted hover:text-red-600 cursor-pointer disabled:opacity-50"
                 aria-label="Remove from tracker"
                 title="Remove from tracker"
               >
@@ -418,6 +419,8 @@ export default function ApplicationTracker() {
         </p>
       </div>
 
+      <InboxPaste onUpdated={() => void refetch()} />
+
       {saveError && (
         <div className="text-[14px] text-[#b00020] bg-[#fff2f2] border border-[#f5c2c2] px-4 py-3 rounded-[12px]">
           {saveError}
@@ -484,7 +487,7 @@ export default function ApplicationTracker() {
               <ScoreBreakdown dimensions={selected} defaultOpen />
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[14px] font-medium text-slate-400 block mb-1">
+                  <label className="text-[14px] font-medium text-muted block mb-1">
                     Status
                   </label>
                   <select
@@ -501,7 +504,7 @@ export default function ApplicationTracker() {
                 </div>
                 {status === 'interviewing' && (
                   <div>
-                    <label className="text-[14px] font-medium text-slate-400 block mb-1">
+                    <label className="text-[14px] font-medium text-muted block mb-1">
                       Interview substage
                     </label>
                     <select
@@ -520,7 +523,7 @@ export default function ApplicationTracker() {
                 )}
               </div>
               <div>
-                <label className="text-[14px] font-medium text-slate-400 block mb-1">
+                <label className="text-[14px] font-medium text-muted block mb-1">
                   Notes
                 </label>
                 <textarea

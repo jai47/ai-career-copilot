@@ -52,7 +52,7 @@ export default function FindNetworkPanel({
         <Search className="w-4 h-4" />
         <h3 className="section-label">Find Network</h3>
       </div>
-      <p className="text-[11px] text-slate-400">
+      <p className="text-[11px] text-muted">
         We suggest LinkedIn people-search queries. Open them while logged into LinkedIn, then import
         people with the Chrome extension (or add URLs manually).
       </p>
@@ -81,7 +81,7 @@ export default function FindNetworkPanel({
       {error && <p className="text-xs text-red-600">{error}</p>}
       {result && (
         <div className="space-y-2">
-          <p className="text-xs text-slate-700">{result.strategy_summary}</p>
+          <p className="text-xs text-ink">{result.strategy_summary}</p>
           <ul className="space-y-2">
             {result.suggestions.map((s) => (
               <li
@@ -96,17 +96,17 @@ export default function FindNetworkPanel({
                     href={s.linkedin_search_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-600 hover:text-ink"
+                    className="inline-flex items-center gap-1 text-muted hover:text-ink"
                   >
                     Open search <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
                 <span className="text-ink">{s.title_query}</span>
-                <span className="text-slate-400">{s.why}</span>
+                <span className="text-muted">{s.why}</span>
               </li>
             ))}
           </ul>
-          <p className="text-[10px] text-slate-400">{result.tip}</p>
+          <p className="text-[10px] text-muted">{result.tip}</p>
         </div>
       )}
     </div>

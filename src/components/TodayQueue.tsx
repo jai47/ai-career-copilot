@@ -17,13 +17,14 @@ import {
 } from '../api/autopilot';
 import { listApplications } from '../api/applications';
 import { ApiError } from '../api/client';
+import IntroInbox from './IntroInbox';
 import type {
   AutopilotChatResponse,
   OfferCompareResponse,
   ResumeScoreResponse,
   WeeklyPlanResponse,
 } from '../types';
-import { EmptyState, ErrorState, LoadingState } from './ui/AsyncStates';
+import { EmptyState, ErrorState, InlineAlert, LoadingState } from './ui/AsyncStates';
 import ReplyCoachPanel from './ReplyCoachPanel';
 import NetworkingAgentPanel from './NetworkingAgentPanel';
 import AutoPipelinePanel from './AutoPipelinePanel';
@@ -139,49 +140,44 @@ export default function TodayQueue() {
   const data = queue.data;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div
         data-coach-id="today-header"
-        className="flex flex-wrap items-end justify-between gap-4"
+        className="flex flex-wrap items-center justify-between gap-3"
       >
-        <div>
-          <h1 className="page-title">Today.</h1>
+        <div className="min-w-0">
+          <h1 className="page-title">Today</h1>
           <p className="page-subtitle">{data.tip}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => void handleCalendar()}
-          className="text-[14px] font-medium px-5 py-2.5 border border-line rounded-full bg-surface text-ink hover:bg-soft inline-flex items-center gap-2 transition-colors"
-        >
-          <Calendar className="w-4 h-4 text-muted" strokeWidth={1.75} />
+        <button type="button" onClick={() => void handleCalendar()} className="ui-btn-secondary">
+          <Calendar className="w-4 h-4" strokeWidth={1.75} />
           Add to calendar
         </button>
       </div>
 
-      {error && (
-        <div className="text-[14px] text-[#b00020] bg-[#fff2f2] border border-[#f5c2c2] px-4 py-3 rounded-[12px]">
-          {error}
-        </div>
-      )}
+      {error && <InlineAlert message={error} />}
 
-      <section data-coach-id="today-jobs" className="space-y-3">
-        <h3 className="section-label">Jobs to act on</h3>
+      <IntroInbox />
+
+      <section data-coach-id="today-jobs" className="space-y-2">
+        <h2 className="section-label">Jobs to act on</h2>
         {data.opportunities.length === 0 ? (
-          <EmptyState message="No unscored high-score opportunities right now." />
+          <EmptyState message="No high-score opportunities waiting. Run the pipeline or check Jobs." />
         ) : (
           <ul className="space-y-2">
             {data.opportunities.map((o) => (
               <li
                 key={o.opportunity_id}
-                className="border border-line bg-surface rounded-[18px] px-5 py-4 flex justify-between gap-3 text-[14px]"
+                className="border border-line bg-surface rounded-[14px] px-4 py-3 flex items-center gap-3 text-[14px]"
               >
-                <div>
-                  <p className="text-ink">
-                    {o.title} @ {o.company}
-                  </p>
-                  <p className="text-slate-400">Score {o.overall_score ?? '—'}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-ink truncate">{o.title}</p>
+                  <p className="text-[13px] text-muted truncate">{o.company}</p>
                 </div>
-                <Link to="/opportunities" className="text-accent self-center">
+                <p className="shrink-0 tabular-nums text-[15px] font-semibold text-ink">
+                  {o.overall_score != null ? Math.round(o.overall_score) : '—'}
+                </p>
+                <Link to="/opportunities" className="ui-btn-ghost shrink-0">
                   Review
                 </Link>
               </li>
@@ -191,20 +187,22 @@ export default function TodayQueue() {
       </section>
 
       <section data-coach-id="today-followups" className="space-y-2">
-        <h3 className="section-label">Overdue follow-ups</h3>
+        <h2 className="section-label">Overdue follow-ups</h2>
         {data.follow_ups.length === 0 ? (
-          <p className="text-xs text-slate-400">None overdue.</p>
+          <p className="text-[13px] text-muted">None overdue.</p>
         ) : (
           <ul className="space-y-2">
             {data.follow_ups.map((f) => (
-              <li key={`${f.kind}-${f.id}`} className="border border-line bg-surface px-3 py-2 text-xs">
-                <p className="text-ink">{f.label}</p>
-                <p className="text-amber-700">
-                  {f.detail} · due {f.due}
-                </p>
+              <li key={`${f.kind}-${f.id}`} className="border border-line bg-surface rounded-[14px] px-4 py-3 flex items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[14px] font-medium text-ink truncate">{f.label}</p>
+                  <p className="text-[13px] text-warn">
+                    {f.detail} · due {f.due}
+                  </p>
+                </div>
                 <Link
                   to={f.kind === 'network' ? '/networks' : '/tracker'}
-                  className="text-accent text-[13px] font-medium"
+                  className="ui-btn-ghost shrink-0"
                 >
                   Open
                 </Link>
@@ -217,7 +215,7 @@ export default function TodayQueue() {
       <section className="space-y-2">
         <h3 className="section-label">Packet gaps</h3>
         {data.packet_gaps.length === 0 ? (
-          <p className="text-xs text-slate-400">All recent packets look complete.</p>
+          <p className="text-xs text-muted">All recent packets look complete.</p>
         ) : (
           <ul className="space-y-2">
             {data.packet_gaps.map((p) => (
@@ -225,7 +223,7 @@ export default function TodayQueue() {
                 <p className="text-ink">
                   {p.title} @ {p.company}
                 </p>
-                <p className="text-slate-400">Missing: {p.missing.join(', ')}</p>
+                <p className="text-muted">Missing: {p.missing.join(', ')}</p>
                 <Link to="/tracker" className="text-accent text-[13px] font-medium">
                   Open tracker
                 </Link>
@@ -274,8 +272,8 @@ export default function TodayQueue() {
           {resumeScore && (
             <div className="text-xs space-y-2">
               <p className="text-3xl text-accent font-semibold tracking-[-0.02em]">{resumeScore.overall_score}</p>
-              <p className="text-slate-600">{resumeScore.summary}</p>
-              <ul className="list-disc list-inside text-slate-400">
+              <p className="text-muted">{resumeScore.summary}</p>
+              <ul className="list-disc list-inside text-muted">
                 {resumeScore.quick_wins.map((w) => (
                   <li key={w}>{w}</li>
                 ))}
@@ -302,15 +300,15 @@ export default function TodayQueue() {
           </button>
           {weekly && (
             <div className="text-xs space-y-2">
-              <p className="text-slate-400">{weekly.period_label}</p>
+              <p className="text-muted">{weekly.period_label}</p>
               {weekly.focus_skills.length > 0 && (
-                <p className="text-slate-500">Focus: {weekly.focus_skills.join(', ')}</p>
+                <p className="text-muted">Focus: {weekly.focus_skills.join(', ')}</p>
               )}
               <ul className="space-y-2">
                 {weekly.actions.map((a) => (
                   <li key={a.action} className="border border-line bg-soft p-2">
                     <p className="text-ink">{a.action}</p>
-                    <p className="text-slate-400">
+                    <p className="text-muted">
                       {a.why} · {a.effort}
                     </p>
                   </li>
@@ -323,7 +321,7 @@ export default function TodayQueue() {
 
       <div className="border border-line bg-surface p-4 space-y-3">
         <h3 className="section-label">Resume personas</h3>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-muted">
           Label masters and set one active for tailoring. Upload additional resumes in Settings.
         </p>
         <ul className="space-y-2">
@@ -361,7 +359,7 @@ export default function TodayQueue() {
               >
                 {r.is_active ? 'Save + keep active' : 'Save + activate'}
               </button>
-              <span className="text-slate-400">
+              <span className="text-muted">
                 {r.filename || r.id.slice(0, 8)}
                 {r.is_active ? ' · active' : ''}
               </span>
@@ -383,7 +381,7 @@ export default function TodayQueue() {
               className={`text-[13px] font-medium px-2 py-1 border ${
                 selectedOffers.includes(a.id)
                   ? 'border-accent text-accent'
-                  : 'border-line text-slate-500'
+                  : 'border-line text-muted'
               }`}
             >
               {a.company} · {a.status}
@@ -407,8 +405,8 @@ export default function TodayQueue() {
         </button>
         {offerResult && (
           <div className="text-xs space-y-2">
-            <p className="text-slate-700">{offerResult.summary}</p>
-            <ul className="list-disc list-inside text-slate-400">
+            <p className="text-ink">{offerResult.summary}</p>
+            <ul className="list-disc list-inside text-muted">
               {offerResult.negotiation_bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}

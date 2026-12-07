@@ -7,7 +7,16 @@ import type {
   ThemesResponse,
   TimelineResponse,
   FollowUpDraftResponse,
+  InboxIngestResponse,
 } from '../types';
+
+export function ingestInboxReply(
+  token: string,
+  text: string,
+  signal?: AbortSignal,
+): Promise<InboxIngestResponse> {
+  return apiPost<InboxIngestResponse>(token, '/applications/inbox', { text }, signal);
+}
 
 export function listApplications(
   token: string,

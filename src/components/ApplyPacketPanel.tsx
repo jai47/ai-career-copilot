@@ -103,7 +103,7 @@ export default function ApplyPacketPanel({ applicationId }: ApplyPacketPanelProp
             {item.done ? (
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             ) : (
-              <Circle className="w-3.5 h-3.5 text-slate-300" />
+              <Circle className="w-3.5 h-3.5 text-line" />
             )}
             <span>{item.label}</span>
             {item.href && item.key === 'job_link' && (

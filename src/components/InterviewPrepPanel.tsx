@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -80,9 +81,12 @@ export default function InterviewPrepPanel({ applicationId, isInterviewing }: In
 
   return (
     <div className="border border-line rounded-xl p-3 space-y-3">
-      <h4 className="text-[14px] font-medium text-accent">
-        Interview themes
-      </h4>
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-[14px] font-medium text-accent">Interview themes</h4>
+        <Link to={`/prep?application=${applicationId}`} className="text-[13px] font-medium text-accent">
+          Open prep
+        </Link>
+      </div>
       {themes?.status === 'pending' && (
         <p className="text-xs text-muted">Extracting themes from job description…</p>
       )}
@@ -120,7 +124,7 @@ export default function InterviewPrepPanel({ applicationId, isInterviewing }: In
             <ul className="space-y-2">
               {prep.stories.map((s) => (
                 <li key={s.id} className="text-xs border border-line rounded-xl p-2">
-                  <p className="text-slate-600 font-medium">{s.title}</p>
+                  <p className="text-muted font-medium">{s.title}</p>
                   <p className="text-[10px] text-muted mt-0.5">{s.tags.map(tagLabel).join(', ')}</p>
                 </li>
               ))}

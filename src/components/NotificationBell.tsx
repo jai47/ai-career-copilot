@@ -85,7 +85,9 @@ export default function NotificationBell({ onFollowUp }: NotificationBellProps) 
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="relative p-2 rounded-full hover:bg-black/[0.04] transition-colors"
-        aria-label="Notifications"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+        aria-expanded={open}
+        aria-haspopup="true"
       >
         <Bell className="w-[18px] h-[18px] text-muted" strokeWidth={1.75} />
         {unreadCount > 0 && (
@@ -95,7 +97,7 @@ export default function NotificationBell({ onFollowUp }: NotificationBellProps) 
         )}
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-[340px] max-h-96 overflow-y-auto bg-surface border border-line rounded-[18px] shadow-[0_20px_40px_rgba(0,0,0,0.12)] z-50">
+        <div className="absolute right-0 top-full mt-2 w-[min(340px,calc(100vw-1.5rem))] max-h-96 overflow-y-auto bg-surface border border-line rounded-[16px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] z-50">
           <div className="flex items-center justify-between px-5 py-4 border-b border-line">
             <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Notifications</span>
             {unreadCount > 0 && (

@@ -109,7 +109,7 @@ export default function FollowUpDrawer({
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={14}
-            className="w-full bg-surface border border-line rounded-xl p-3 text-xs text-slate-600 font-mono resize-y"
+            className="w-full bg-surface border border-line rounded-xl p-3 text-xs text-muted font-mono resize-y"
           />
         )}
 

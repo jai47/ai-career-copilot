@@ -67,13 +67,13 @@ export default function InterviewPackPanel({ applicationId }: InterviewPackPanel
       {data && (
         <div className="space-y-3 text-xs">
           {data.themes.length > 0 && (
-            <p className="text-slate-500">Themes: {data.themes.join(', ')}</p>
+            <p className="text-muted">Themes: {data.themes.join(', ')}</p>
           )}
           <ul className="space-y-2">
             {data.mock_questions.map((q) => (
               <li key={q.question} className="border border-line bg-soft p-2">
                 <p className="text-ink">{q.question}</p>
-                {q.tip && <p className="text-slate-400 mt-1">{q.tip}</p>}
+                {q.tip && <p className="text-muted mt-1">{q.tip}</p>}
               </li>
             ))}
           </ul>

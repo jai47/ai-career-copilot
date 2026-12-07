@@ -6,22 +6,28 @@
   --font-serif: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Apple-inspired neutrals */
-  --color-canvas: #f5f5f7;
+  /* Neutrals + emerald-adjacent accent (deeper than Jobright mint) */
+  --color-canvas: #eef2f0;
   --color-surface: #ffffff;
-  --color-ink: #1d1d1f;
-  --color-muted: #86868b;
-  --color-line: #d2d2d7;
-  --color-accent: #0071e3;
-  --color-accent-hover: #0077ed;
-  --color-accent-soft: #e8f1fc;
-  --color-soft: #f5f5f7;
+  --color-ink: #121816;
+  --color-muted: #5a635f;
+  --color-line: #d5ddd8;
+  --color-accent: #0f9f6e;
+  --color-accent-hover: #0b7f58;
+  --color-accent-soft: #e6f7f0;
+  --color-soft: #f3f7f5;
+  --color-match: #0b1f1a;
+  --color-match-mid: #12352c;
+  --color-danger: #9f1239;
+  --color-danger-soft: #fff1f2;
+  --color-warn: #7a4e00;
+  --color-warn-soft: #fff8e8;
 }
 
 :root {
   color-scheme: light;
   --nav-width: 240px;
-  --topbar-height: 52px;
+  --topbar-height: 56px;
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
@@ -37,16 +43,36 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-canvas);
+  background:
+    radial-gradient(920px 480px at 12% -8%, color-mix(in oklab, var(--color-accent) 14%, transparent), transparent 58%),
+    radial-gradient(720px 420px at 92% 8%, color-mix(in oklab, var(--color-match-mid) 10%, transparent), transparent 55%),
+    var(--color-canvas);
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 17px;
-  line-height: 1.47059;
-  letter-spacing: -0.022em;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 80;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: 10px;
 }
 
 ::selection {
@@ -83,37 +109,142 @@ body {
   background-color: var(--color-surface);
   border: 1px solid var(--color-line);
   border-radius: 18px;
-  box-shadow: none;
-  transition: border-color 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+  box-shadow: 0 1px 2px rgba(18, 24, 22, 0.04), 0 10px 28px rgba(18, 24, 22, 0.04);
+  transition:
+    border-color 0.2s var(--ease-apple),
+    background-color 0.2s var(--ease-apple),
+    box-shadow 0.2s var(--ease-apple),
+    transform 0.2s var(--ease-apple);
 }
 
 .sophisticated-card:hover {
-  border-color: #b8b8bd;
+  border-color: color-mix(in oklab, var(--color-accent) 28%, var(--color-line));
+  box-shadow: 0 2px 4px rgba(18, 24, 22, 0.05), 0 14px 32px rgba(18, 24, 22, 0.06);
+}
+
+.job-feed-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(18, 24, 22, 0.04), 0 10px 28px rgba(18, 24, 22, 0.04);
+  transition:
+    border-color 0.2s var(--ease-apple),
+    box-shadow 0.2s var(--ease-apple),
+    transform 0.2s var(--ease-apple);
+}
+
+.job-feed-card:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 35%, var(--color-line));
+  box-shadow: 0 4px 8px rgba(18, 24, 22, 0.06), 0 18px 36px rgba(18, 24, 22, 0.07);
+  transform: translateY(-1px);
+}
+
+.job-feed-card.is-selected {
+  border-color: var(--color-accent);
+  background: color-mix(in oklab, var(--color-accent-soft) 70%, white);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 35%, transparent);
+}
+
+.match-panel {
+  background: linear-gradient(160deg, var(--color-match) 0%, var(--color-match-mid) 100%);
+  color: #f4faf7;
+  border-radius: 14px;
+}
+
+@keyframes match-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.match-ring-enter {
+  animation: match-ring-in 0.35s var(--ease-apple) both;
+}
+
+.ui-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-btn,
+.ui-btn-primary,
+.ui-btn-secondary,
+.ui-btn-danger,
+.ui-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease-apple), border-color 0.15s var(--ease-apple), color 0.15s var(--ease-apple);
+}
+
+.ui-btn:disabled,
+.ui-btn-primary:disabled,
+.ui-btn-secondary:disabled,
+.ui-btn-danger:disabled,
+.ui-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .ui-btn-primary {
   background: var(--color-accent);
   color: white;
-  border: none;
-  border-radius: 980px;
-  font-weight: 500;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-  padding: 0.7rem 1.35rem;
-  transition: background-color 0.2s var(--ease-apple);
+  border: 1px solid transparent;
 }
 
-.ui-btn-primary:hover {
+.ui-btn-primary:hover:not(:disabled) {
   background: var(--color-accent-hover);
 }
 
 .ui-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background: var(--color-soft);
+}
+
+.ui-btn-danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid transparent;
+}
+
+.ui-btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+}
+
+.ui-btn-ghost {
   background: transparent;
   color: var(--color-accent);
-  border: none;
-  border-radius: 980px;
-  font-weight: 500;
-  font-size: 14px;
+  border: 1px solid transparent;
+  padding-inline: 0.55rem;
+}
+
+.ui-btn-ghost:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* ——— Global form controls ——— */
@@ -145,20 +276,21 @@ select:focus {
 
 /* Page rhythm */
 .page-title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--color-ink);
 }
 
 .page-subtitle {
-  margin-top: 0.5rem;
-  font-size: 1.0625rem;
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   color: var(--color-muted);
-  letter-spacing: -0.01em;
-  max-width: 36rem;
+  letter-spacing: -0.011em;
+  max-width: 40rem;
+  line-height: 1.45;
 }
 
 .section-label {
@@ -351,7 +483,7 @@ select:focus {
 }
 
 .resume-visual-editor .selectedCell {
-  background: #e8f1ff;
+  background: var(--color-accent-soft);
 }
 
 .resume-visual-editor mark {

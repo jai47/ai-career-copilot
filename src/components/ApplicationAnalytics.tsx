@@ -19,7 +19,7 @@ function BarRow({
   return (
     <div className="space-y-1">
       <div className="flex justify-between text-xs">
-        <span className="text-slate-600 capitalize">{label.replace(/_/g, ' ')}</span>
+        <span className="text-muted capitalize">{label.replace(/_/g, ' ')}</span>
         <span className="text-muted font-mono">
           {responses}/{applications} · {pct}%
         </span>
@@ -133,7 +133,7 @@ export default function ApplicationAnalytics() {
           <p className="text-3xl font-semibold tracking-[-0.02em] text-ink mt-1">
             {stats.days_to_first_response.p90 ?? '—'}
           </p>
-          <p className="text-[9px] text-slate-400 mt-1">
+          <p className="text-[9px] text-muted mt-1">
             n={stats.days_to_first_response.sample_size}
           </p>
         </div>

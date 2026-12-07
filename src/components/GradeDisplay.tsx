@@ -30,7 +30,7 @@ export function LowMatchWarning({ score, threshold }: LowMatchWarningProps) {
   if (score == null || score >= threshold) return null;
 
   return (
-    <div className="mt-2 px-3 py-2 text-[13px] font-medium bg-[#fff9eb] border border-[#f0d78c] text-[#8a6d00] rounded-[12px]">
+    <div className="mt-2 px-3 py-2 text-[13px] font-medium bg-warn-soft border border-warn/25 text-warn rounded-[12px]">
       Low match — consider skipping (below your {threshold} threshold)
     </div>
   );

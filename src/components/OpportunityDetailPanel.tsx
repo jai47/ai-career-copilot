@@ -18,7 +18,7 @@ export default function OpportunityDetailPanel({
   onApprove,
   onSkip,
   onReject,
-  className = 'sophisticated-card p-5 rounded-xl space-y-4 sticky top-4',
+  className = 'sophisticated-card p-5 md:p-6 space-y-4 sticky top-4',
 }: OpportunityDetailPanelProps) {
   return (
     <div className={className}>
@@ -30,7 +30,7 @@ export default function OpportunityDetailPanel({
         onSkip={async (id) => onSkip(id)}
         onReject={async (id, reason) => onReject(id, reason)}
       />
-      <div className="text-xs space-y-3 border-t border-line pt-4">
+      <div className="text-[13px] space-y-3 border-t border-line pt-4">
         <ScoreRow label="Skill match" value={d.score_skill_match} />
         <ScoreRow label="Role match" value={d.score_role_match} />
         <ScoreRow label="Experience" value={d.score_experience} />
@@ -40,21 +40,21 @@ export default function OpportunityDetailPanel({
         {d.fit_reasoning && (
           <div>
             <p className="text-[14px] font-medium text-accent mb-1">Fit reasoning</p>
-            <p className="text-slate-600 whitespace-pre-wrap">{d.fit_reasoning}</p>
+            <p className="text-muted whitespace-pre-wrap leading-relaxed">{d.fit_reasoning}</p>
           </div>
         )}
         {d.visa_reasoning && (
           <div>
             <p className="text-[14px] font-medium text-accent mb-1">Visa reasoning</p>
-            <p className="text-slate-600 whitespace-pre-wrap">{d.visa_reasoning}</p>
+            <p className="text-muted whitespace-pre-wrap leading-relaxed">{d.visa_reasoning}</p>
           </div>
         )}
         {d.skills_required?.length > 0 && (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {d.skills_required.map((s) => (
               <span
                 key={s}
-                className="text-[10px] px-2 py-0.5 bg-soft border border-line rounded-xl"
+                className="text-[11px] px-2 py-0.5 bg-soft border border-line rounded-full text-muted"
               >
                 {s}
               </span>
@@ -64,7 +64,7 @@ export default function OpportunityDetailPanel({
         {d.description && (
           <div>
             <p className="text-[14px] font-medium text-accent mb-1">Description</p>
-            <p className="text-slate-500 whitespace-pre-wrap max-h-64 overflow-y-auto text-[11px] leading-relaxed">
+            <p className="text-muted whitespace-pre-wrap max-h-64 overflow-y-auto text-[12px] leading-relaxed">
               {d.description}
             </p>
           </div>
@@ -77,9 +77,9 @@ export default function OpportunityDetailPanel({
 function ScoreRow({ label, value }: { label: string; value: number | null | undefined }) {
   if (value == null) return null;
   return (
-    <div className="flex justify-between font-mono text-[13px] font-medium">
-      <span className="text-slate-400">{label}</span>
-      <span className="text-accent">{value.toFixed(1)}</span>
+    <div className="flex justify-between gap-3">
+      <span className="text-muted">{label}</span>
+      <span className="text-ink font-medium tabular-nums">{Number(value).toFixed(0)}</span>
     </div>
   );
 }

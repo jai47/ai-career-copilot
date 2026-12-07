@@ -60,7 +60,7 @@ export default function ReplyCoachPanel({ applicationId }: ReplyCoachPanelProps)
       {result && (
         <div className="space-y-2">
           {result.suggested_status && (
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-muted">
               Suggested tracker status: {result.suggested_status}
             </p>
           )}

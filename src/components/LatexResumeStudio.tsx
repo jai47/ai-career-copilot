@@ -556,7 +556,7 @@ export default function LatexResumeStudio({
               type="button"
               onClick={recompile}
               disabled={compiling || loadingSource}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-ink text-white text-[12px] font-medium hover:bg-black disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-accent text-white text-[12px] font-medium hover:bg-black disabled:opacity-40"
             >
               {compiling ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
               Recompile

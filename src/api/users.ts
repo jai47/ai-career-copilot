@@ -6,12 +6,26 @@ import type {
   LLMStatusResponse,
   ResumeTextUpload,
   ResumeUploadResponse,
+  ApplyProfile,
+  ApplyProfileUpdate,
   UserProfileResponse,
   UserProfileUpdate,
 } from '../types';
 
 export function getProfile(token: string, signal?: AbortSignal): Promise<UserProfileResponse> {
   return apiGet<UserProfileResponse>(token, '/users/me', undefined, signal);
+}
+
+export function getApplyProfile(token: string, signal?: AbortSignal): Promise<ApplyProfile> {
+  return apiGet<ApplyProfile>(token, '/users/me/apply-profile', undefined, signal);
+}
+
+export function updateApplyProfile(
+  token: string,
+  payload: ApplyProfileUpdate,
+  signal?: AbortSignal,
+): Promise<ApplyProfile> {
+  return apiPatch<ApplyProfile>(token, '/users/me/apply-profile', payload, signal);
 }
 
 export function updateProfile(

@@ -37,9 +37,9 @@ export default function StageTimeline({ applicationId }: StageTimelineProps) {
       <ul className="space-y-1.5 max-h-40 overflow-y-auto">
         {events.map((e, i) => (
           <li key={i} className="text-[10px] text-muted font-mono">
-            <span className="text-slate-600">{formatEvent(e)}</span>
+            <span className="text-muted">{formatEvent(e)}</span>
             {e.occurred_at && (
-              <span className="ml-2 text-slate-400">
+              <span className="ml-2 text-muted">
                 {new Date(e.occurred_at).toLocaleDateString()}
               </span>
             )}

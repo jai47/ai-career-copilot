@@ -13,6 +13,7 @@ import { ApiError } from '../api/client';
 import type { NetworkContactStatus, NetworkRoleTag } from '../types';
 import { EmptyState, ErrorState, LoadingState } from './ui/AsyncStates';
 import FindNetworkPanel from './FindNetworkPanel';
+import ReferralImport from './ReferralImport';
 import NetworkingAgentPanel, { EnrollAgentButton } from './NetworkingAgentPanel';
 
 const STATUS_FILTERS: Array<NetworkContactStatus | 'all'> = [
@@ -105,6 +106,8 @@ export default function NetworkBoard() {
         </div>
       )}
 
+      <ReferralImport onImported={() => void contacts.refetch()} />
+
       <FindNetworkPanel />
 
       <NetworkingAgentPanel />
@@ -163,7 +166,7 @@ export default function NetworkBoard() {
             className={`px-3 py-1.5 text-[14px] font-medium rounded-xl border cursor-pointer ${
               statusFilter === s
                 ? 'border-accent text-accent bg-soft'
-                : 'border-line text-slate-500'
+                : 'border-line text-muted'
             }`}
           >
             {s}
@@ -189,14 +192,14 @@ export default function NetworkBoard() {
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-ink truncate">{c.person_name}</p>
                 <p className="text-[10px] text-accent truncate">{c.company}</p>
-                <p className="text-[14px] font-medium text-slate-400 mt-1">
+                <p className="text-[14px] font-medium text-muted mt-1">
                   {c.role_tag.replace(/_/g, ' ')} · {c.status}
                   {c.agent_enabled ? ` · agent:${c.agent_step || 'on'}` : ''}
                   {c.is_follow_up_overdue ? ' · overdue' : ''}
                   {c.follow_up_due ? ` · follow-up ${c.follow_up_due}` : ''}
                 </p>
                 {c.message_draft && (
-                  <p className="text-[11px] text-slate-600 mt-2 line-clamp-2">{c.message_draft}</p>
+                  <p className="text-[11px] text-muted mt-2 line-clamp-2">{c.message_draft}</p>
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5 shrink-0">

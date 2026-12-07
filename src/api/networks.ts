@@ -7,6 +7,7 @@ import type {
   NetworkContactResponse,
   NetworkContactUpdate,
   NetworkingAgentQueueResponse,
+  ReferralImportResponse,
 } from '../types';
 
 export function listNetworkContacts(
@@ -19,6 +20,14 @@ export function listNetworkContacts(
   signal?: AbortSignal,
 ): Promise<NetworkContactListResponse> {
   return apiGet<NetworkContactListResponse>(token, '/networks', params, signal);
+}
+
+export function importReferralCsv(
+  token: string,
+  csvText: string,
+  signal?: AbortSignal,
+): Promise<ReferralImportResponse> {
+  return apiPost<ReferralImportResponse>(token, '/networks/referrals/import', { csv_text: csvText }, signal);
 }
 
 export function createNetworkContact(

@@ -46,6 +46,18 @@ export function putMyLlmKey(
   );
 }
 
+export function connectMyLlmKey(
+  token: string,
+  api_key: string,
+  provider?: string | null,
+  signal?: AbortSignal,
+): Promise<UserLlmKeysResponse & { provider: string }> {
+  return apiPost(token, '/users/me/llm-keys/connect', {
+    api_key,
+    provider: provider || undefined,
+  }, signal);
+}
+
 export function deleteMyLlmKey(
   token: string,
   provider: string,

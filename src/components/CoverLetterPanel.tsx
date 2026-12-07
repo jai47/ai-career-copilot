@@ -145,7 +145,7 @@ export default function CoverLetterPanel({ applicationId, company, title }: Cove
       )}
 
       {!letter.data ? (
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-muted">
           No cover letter yet. Approve triggers generation automatically, or generate manually.
           <button
             type="button"
@@ -164,7 +164,7 @@ export default function CoverLetterPanel({ applicationId, company, title }: Cove
             disabled={status === 'generating' || status === 'approved'}
             className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs leading-relaxed disabled:opacity-60"
           />
-          <p className="text-[10px] text-slate-400 font-mono">
+          <p className="text-[10px] text-muted font-mono">
             {letter.data.word_count} words
             {letter.data.generation_count > 0 ? ` · gen ${letter.data.generation_count}` : ''}
           </p>

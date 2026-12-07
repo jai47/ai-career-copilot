@@ -22,6 +22,9 @@ export default function ProfileTab() {
   const [scoreThreshold, setScoreThreshold] = useState(40);
   const [notifyDigest, setNotifyDigest] = useState(true);
   const [notifyFollowup, setNotifyFollowup] = useState(true);
+  const [watchedCompanies, setWatchedCompanies] = useState('');
+  const [alertMinScore, setAlertMinScore] = useState(70);
+  const [alertWebhook, setAlertWebhook] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +43,9 @@ export default function ProfileTab() {
     setScoreThreshold(profile.score_warning_threshold ?? 40);
     setNotifyDigest(profile.notify_digest_email ?? true);
     setNotifyFollowup(profile.notify_followup_email ?? true);
+    setWatchedCompanies((profile.watched_companies ?? []).join('\n'));
+    setAlertMinScore(profile.alert_min_score ?? 70);
+    setAlertWebhook(profile.alert_webhook_url ?? '');
   }, [profile]);
 
   const countryOptions = Object.entries(COUNTRY_OPTIONS).map(([value, label]) => ({ value, label }));
@@ -68,6 +74,12 @@ export default function ProfileTab() {
         score_warning_threshold: scoreThreshold,
         notify_digest_email: notifyDigest,
         notify_followup_email: notifyFollowup,
+        watched_companies: watchedCompanies
+          .split('\n')
+          .map((name) => name.trim())
+          .filter(Boolean),
+        alert_min_score: alertMinScore,
+        alert_webhook_url: alertWebhook.trim() || null,
       });
       await refetchProfile();
       setMessage('Preferences saved.');
@@ -89,11 +101,11 @@ export default function ProfileTab() {
     }
   };
 
-  if (!profile) return <p className="text-xs text-slate-400">Loading profile…</p>;
+  if (!profile) return <p className="text-xs text-muted">Loading profile…</p>;
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-2xl">
-      <div className="text-xs text-slate-500">
+      <div className="text-xs text-muted">
         Signed in as <span className="text-ink">{profile.name}</span> ({profile.email})
       </div>
 
@@ -109,7 +121,7 @@ export default function ProfileTab() {
       )}
 
       <div>
-        <label className="text-[14px] font-medium text-slate-400 block mb-1">
+        <label className="text-[14px] font-medium text-muted block mb-1">
           Nationality (ISO-2)
         </label>
         <select
@@ -141,7 +153,7 @@ export default function ProfileTab() {
       />
 
       <div>
-        <label className="text-[14px] font-medium text-slate-400 block mb-1">
+        <label className="text-[14px] font-medium text-muted block mb-1">
           Preferred cities
         </label>
         <input
@@ -151,7 +163,7 @@ export default function ProfileTab() {
           placeholder="Pune, Bangalore"
           className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs"
         />
-        <p className="text-[10px] text-slate-400 mt-1">
+        <p className="text-[10px] text-muted mt-1">
           Comma-separated. Seeded from your resume and used to search locally — jobs in these
           cities (and their commuter towns) rank above onsite roles elsewhere.
         </p>
@@ -169,7 +181,7 @@ export default function ProfileTab() {
 
       <div>
         <div className="flex justify-between items-baseline mb-2">
-          <p className="text-[14px] font-medium text-slate-400">
+          <p className="text-[14px] font-medium text-muted">
             Low-match warning threshold
           </p>
           <span className="text-xs font-mono text-accent">{scoreThreshold}</span>
@@ -183,14 +195,14 @@ export default function ProfileTab() {
           onChange={(e) => void handleThresholdChange(Number(e.target.value))}
           className="w-full max-w-md accent-accent"
         />
-        <p className="text-[10px] text-slate-400 mt-1">
+        <p className="text-[10px] text-muted mt-1">
           Opportunities below this score show an amber &quot;Low match — consider skipping&quot;
           warning. Grade bands: A ≥85 · B ≥70 · C ≥55 · D ≥40 · F &lt;40.
         </p>
       </div>
 
       <div className="space-y-2">
-        <p className="text-[14px] font-medium text-slate-400">Email notifications</p>
+        <p className="text-[14px] font-medium text-muted">Email notifications</p>
         <label className="flex items-center gap-2 text-xs cursor-pointer">
           <input
             type="checkbox"
@@ -209,12 +221,65 @@ export default function ProfileTab() {
           />
           Follow-up reminder emails
         </label>
-        <p className="text-[10px] text-slate-400">In-app notifications are always enabled.</p>
+        <p className="text-[10px] text-muted">In-app notifications are always enabled.</p>
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-[14px] font-medium text-muted block" htmlFor="alert-min-score">
+          Alert score {alertMinScore}
+        </label>
+        <input
+          id="alert-min-score"
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={alertMinScore}
+          onChange={(e) => setAlertMinScore(Number(e.target.value))}
+          className="w-full max-w-md accent-accent"
+        />
+        <p className="text-[10px] text-muted">
+          A newly scored job at or above this score sends an in-app alert, and an email when
+          daily digest email is on.
+        </p>
+        <label className="text-[14px] font-medium text-muted block" htmlFor="alert-webhook">
+          Alert webhook
+        </label>
+        <input
+          id="alert-webhook"
+          type="url"
+          value={alertWebhook}
+          onChange={(e) => setAlertWebhook(e.target.value)}
+          placeholder="https://…"
+          className="w-full max-w-md rounded-lg border border-line bg-surface px-3 py-2 text-[13px]"
+        />
+        <p className="text-[10px] text-muted">
+          Optional HTTPS endpoint for a Telegram bot, WhatsApp bridge, or any other receiver.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-[14px] font-medium text-muted block" htmlFor="watched-companies">
+          Target companies
+        </label>
+        <textarea
+          id="watched-companies"
+          value={watchedCompanies}
+          onChange={(e) => setWatchedCompanies(e.target.value)}
+          rows={4}
+          placeholder={"One company per line\nStripe\nNotion"}
+          className="w-full max-w-md rounded-lg border border-line bg-surface px-3 py-2 text-[13px]"
+        />
+        <p className="text-[10px] text-muted">
+          The nightly search checks Greenhouse, Lever, and Ashby for these names. If the
+          public board slug differs from the company name, enter the slug (for example stripe).
+          Up to 25 companies.
+        </p>
       </div>
 
       <div className="grid sm:grid-cols-3 gap-4">
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Salary min
           </label>
           <input
@@ -225,7 +290,7 @@ export default function ProfileTab() {
           />
         </div>
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Salary max
           </label>
           <input
@@ -236,7 +301,7 @@ export default function ProfileTab() {
           />
         </div>
         <div>
-          <label className="text-[14px] font-medium text-slate-400 block mb-1">
+          <label className="text-[14px] font-medium text-muted block mb-1">
             Currency
           </label>
           <select
@@ -254,7 +319,7 @@ export default function ProfileTab() {
       </div>
 
       <div>
-        <label className="text-[14px] font-medium text-slate-400 block mb-1">
+        <label className="text-[14px] font-medium text-muted block mb-1">
           Years of experience
         </label>
         <input
@@ -268,7 +333,7 @@ export default function ProfileTab() {
 
       {profile.parsed_skills.length > 0 && (
         <div>
-          <p className="text-[14px] font-medium text-slate-400 mb-2">
+          <p className="text-[14px] font-medium text-muted mb-2">
             Parsed skills (read-only — from resume)
           </p>
           <div className="flex flex-wrap gap-1">

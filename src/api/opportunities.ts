@@ -33,6 +33,24 @@ export function listOpportunities(
   return apiGet<OpportunityListResponse>(token, '/opportunities', params, signal);
 }
 
+export interface SemanticJobMatch {
+  id: string;
+  job_id: string;
+  title: string;
+  company: string;
+  semantic_score: number;
+  overall_score: number | null;
+}
+
+export interface SemanticSearchResponse {
+  matches: SemanticJobMatch[];
+  message: string;
+}
+
+export function semanticSearchJobs(token: string, signal?: AbortSignal) {
+  return apiGet<SemanticSearchResponse>(token, '/opportunities/semantic-search', { limit: 8 }, signal);
+}
+
 export function getOpportunity(
   token: string,
   id: string,

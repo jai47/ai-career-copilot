@@ -13,11 +13,11 @@ export interface GradeInfo {
 }
 
 const GRADE_BANDS: { min: number; grade: LetterGrade; label: string; chipClass: string }[] = [
-  { min: 85, grade: 'A', label: 'Excellent match', chipClass: 'bg-emerald-50 border-emerald-200 text-emerald-700' },
-  { min: 70, grade: 'B', label: 'Strong match', chipClass: 'bg-green-50 border-green-200 text-green-700' },
-  { min: 55, grade: 'C', label: 'Moderate match', chipClass: 'bg-sky-50 border-sky-200 text-sky-700' },
-  { min: 40, grade: 'D', label: 'Weak match', chipClass: 'bg-amber-50 border-amber-200 text-amber-800' },
-  { min: 0, grade: 'F', label: 'Poor match', chipClass: 'bg-red-50 border-red-200 text-red-700' },
+  { min: 85, grade: 'A', label: 'Excellent match', chipClass: 'bg-accent-soft border-accent/25 text-accent' },
+  { min: 70, grade: 'B', label: 'Strong match', chipClass: 'bg-accent-soft border-accent/20 text-accent-hover' },
+  { min: 55, grade: 'C', label: 'Moderate match', chipClass: 'bg-soft border-line text-muted' },
+  { min: 40, grade: 'D', label: 'Weak match', chipClass: 'bg-warn-soft border-warn/25 text-warn' },
+  { min: 0, grade: 'F', label: 'Poor match', chipClass: 'bg-danger-soft border-danger/20 text-danger' },
 ];
 
 export function gradeFromScore(score: number | null | undefined): GradeInfo | null {

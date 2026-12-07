@@ -16,6 +16,8 @@ import PipelineStatus from './components/PipelineStatus';
 import Settings from './components/Settings';
 import AdminPanel from './components/AdminPanel';
 import StoryBank from './components/StoryBank';
+import Prep from './components/Prep';
+import RecruiterDesk from './components/RecruiterDesk';
 import ChatCoach from './components/ChatCoach';
 import ChatWidget from './components/chat/ChatWidget';
 import CoachSpotlight from './components/chat/CoachSpotlight';
@@ -36,6 +38,8 @@ function ProtectedRoutes() {
             <Route path="opportunities" element={<Opportunities />} />
             <Route path="resumes" element={<ResumeVersions />} />
             <Route path="tracker" element={<ApplicationTracker />} />
+            <Route path="prep" element={<Prep />} />
+            <Route path="recruiter" element={<RecruiterDesk />} />
             <Route path="networks" element={<NetworkBoard />} />
             <Route path="linkedin" element={<LinkedInCoach />} />
             <Route path="analytics" element={<ApplicationAnalytics />} />

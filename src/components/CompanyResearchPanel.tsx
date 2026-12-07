@@ -71,7 +71,7 @@ export default function CompanyResearchPanel({
           type="button"
           disabled={busy}
           onClick={() => void handleResearch(false)}
-          className="px-4 py-2 text-[14px] font-medium rounded-full bg-ink text-white disabled:opacity-50"
+          className="ui-btn-primary disabled:opacity-50"
         >
           {busy ? 'Researching…' : 'Research'}
         </button>

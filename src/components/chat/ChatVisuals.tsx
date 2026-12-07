@@ -119,7 +119,7 @@ function VisualCard({
             {c.done ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={1.75} />
             ) : (
-              <Circle className="w-4 h-4 text-slate-300 shrink-0" strokeWidth={1.75} />
+              <Circle className="w-4 h-4 text-line shrink-0" strokeWidth={1.75} />
             )}
             {c.path ? (
               <Link to={c.path} className={c.done ? 'text-muted' : 'text-ink hover:text-accent'}>
@@ -155,7 +155,7 @@ function VisualCard({
     return (
       <Link
         to={v.path}
-        className="inline-flex items-center px-4 py-2.5 text-[14px] font-medium rounded-full bg-ink text-white hover:bg-ink/90 transition-colors"
+        className="inline-flex items-center px-4 py-2.5 text-[14px] font-medium rounded-full bg-accent text-white hover:bg-accent-hover transition-colors"
       >
         {v.label || 'Open'}
       </Link>
@@ -214,7 +214,7 @@ export function SuggestedActionChips({
 
 const MOOD_RING: Record<string, string> = {
   neutral: 'from-slate-400 to-slate-600',
-  encouraging: 'from-accent to-sky-600',
+  encouraging: 'from-accent to-accent-hover',
   urgent: 'from-amber-500 to-orange-600',
   celebratory: 'from-emerald-500 to-teal-600',
 };

@@ -65,7 +65,7 @@ export default function BlacklistsTab() {
     }
   };
 
-  if (loading) return <p className="text-xs text-slate-400">Loading blacklists…</p>;
+  if (loading) return <p className="text-xs text-muted">Loading blacklists…</p>;
   if (loadError) return <p className="text-xs text-red-600">{loadError}</p>;
 
   return (

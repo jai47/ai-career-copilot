@@ -177,7 +177,7 @@ export default function PipelineStatus() {
           </button>
         )}
         {displayRun && (
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-muted">
             Last run: {displayRun.run_date} — {displayRun.status ?? 'unknown'}
           </span>
         )}
@@ -201,7 +201,7 @@ export default function PipelineStatus() {
           <div className="overflow-x-auto">
             <table className="w-full text-xs font-mono">
               <thead>
-                <tr className="text-slate-400 border-b border-line">
+                <tr className="text-muted border-b border-line">
                   <th className="text-left py-2 pr-4">Date</th>
                   <th className="text-left py-2 pr-4">Status</th>
                   <th className="text-right py-2 pr-4">Discovered</th>
@@ -217,7 +217,7 @@ export default function PipelineStatus() {
                       run.status === 'failed'
                         ? 'text-red-600/80'
                         : run.status === 'cancelled'
-                          ? 'text-amber-300/80'
+                          ? 'text-warn'
                           : ''
                     }`}
                   >
@@ -255,7 +255,7 @@ function StageStepper({ currentStage }: { currentStage: string | null }) {
                 ? 'border-accent bg-accent/10 text-accent'
                 : done
                   ? 'border-emerald-500/30 text-emerald-700/80'
-                  : 'border-line text-slate-400'
+                  : 'border-line text-muted'
             }`}
           >
             {PIPELINE_STAGE_LABELS[stage]}
@@ -280,7 +280,7 @@ function MetricsGrid({ run }: { run: PipelineRunResponse }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="sophisticated-card p-3 rounded-xl">
-      <p className="text-[13px] font-medium text-slate-400">{label}</p>
+      <p className="text-[13px] font-medium text-muted">{label}</p>
       <p className="text-lg font-semibold tracking-[-0.02em] text-accent mt-1">{value}</p>
     </div>
   );
@@ -303,7 +303,7 @@ function ProgressLog({ entries }: { entries: PipelineProgressEntry[] }) {
                 ? 'text-red-600'
                 : e.level === 'warn'
                   ? 'text-amber-700'
-                  : 'text-slate-600'
+                  : 'text-muted'
             }
           >
             [{e.ts}] {e.stage}: {e.message}

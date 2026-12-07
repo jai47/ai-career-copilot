@@ -18,15 +18,15 @@ function AnalysisView({ data }: { data: LinkedInProfileAnalysisResponse }) {
     <div className="space-y-4">
       <div className="flex items-end gap-4">
         <div>
-          <p className="text-[13px] font-medium text-slate-400">Overall</p>
+          <p className="text-[13px] font-medium text-muted">Overall</p>
           <p className="text-3xl text-accent font-semibold tracking-[-0.02em]">{data.overall_score}</p>
         </div>
-        <p className="text-sm text-slate-700 pb-1">{data.summary}</p>
+        <p className="text-sm text-ink pb-1">{data.summary}</p>
       </div>
       {data.quick_wins.length > 0 && (
         <div>
           <h3 className="section-label mb-2">Quick wins</h3>
-          <ul className="list-disc list-inside text-xs text-slate-600 space-y-1">
+          <ul className="list-disc list-inside text-xs text-muted space-y-1">
             {data.quick_wins.map((w) => (
               <li key={w}>{w}</li>
             ))}
@@ -37,7 +37,7 @@ function AnalysisView({ data }: { data: LinkedInProfileAnalysisResponse }) {
         <div className="grid gap-3">
           {data.headline_suggestion && (
             <div className="border border-line bg-soft p-3">
-              <p className="text-[14px] font-medium text-slate-400 mb-1">
+              <p className="text-[14px] font-medium text-muted mb-1">
                 Suggested headline
               </p>
               <p className="text-sm text-ink whitespace-pre-wrap">{data.headline_suggestion}</p>
@@ -45,7 +45,7 @@ function AnalysisView({ data }: { data: LinkedInProfileAnalysisResponse }) {
           )}
           {data.about_suggestion && (
             <div className="border border-line bg-soft p-3">
-              <p className="text-[14px] font-medium text-slate-400 mb-1">
+              <p className="text-[14px] font-medium text-muted mb-1">
                 Suggested About
               </p>
               <p className="text-sm text-ink whitespace-pre-wrap">{data.about_suggestion}</p>
@@ -62,16 +62,16 @@ function AnalysisView({ data }: { data: LinkedInProfileAnalysisResponse }) {
                 {section.score} · {section.status}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">{section.feedback}</p>
+            <p className="text-xs text-muted mt-1">{section.feedback}</p>
             {section.suggested_rewrite && (
-              <p className="text-xs text-slate-700 mt-2 whitespace-pre-wrap border-t border-line pt-2">
+              <p className="text-xs text-ink mt-2 whitespace-pre-wrap border-t border-line pt-2">
                 {section.suggested_rewrite}
               </p>
             )}
           </div>
         ))}
       </div>
-      <p className="text-[10px] text-slate-400">
+      <p className="text-[10px] text-muted">
         Source: {data.source}
         {data.analyzed_at ? ` · ${new Date(data.analyzed_at).toLocaleString()}` : ''}
       </p>
@@ -158,7 +158,7 @@ export default function LinkedInCoach() {
           <a
             href={EXTENSION_ZIP_URL}
             download="career-copilot-chrome-extension.zip"
-            className="text-[14px] font-medium px-3 py-2 rounded-xl bg-ink text-white inline-flex items-center gap-1.5"
+            className="text-[14px] font-medium px-3 py-2 rounded-xl bg-accent text-white inline-flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" /> Download extension
           </a>
@@ -172,14 +172,14 @@ export default function LinkedInCoach() {
           <button
             type="button"
             onClick={() => copyValue('api', API_URL)}
-            className="text-[14px] font-medium px-3 py-2 rounded-xl border border-line text-slate-600 inline-flex items-center gap-1"
+            className="text-[14px] font-medium px-3 py-2 rounded-xl border border-line text-muted inline-flex items-center gap-1"
           >
             <Copy className="w-3 h-3" /> Copy API URL
           </button>
           <button
             type="button"
             onClick={() => token && copyValue('token', token)}
-            className="text-[14px] font-medium px-3 py-2 rounded-xl border border-line text-slate-600 inline-flex items-center gap-1"
+            className="text-[14px] font-medium px-3 py-2 rounded-xl border border-line text-muted inline-flex items-center gap-1"
           >
             <Copy className="w-3 h-3" /> Copy bearer token
           </button>
@@ -265,7 +265,7 @@ export default function LinkedInCoach() {
               <a
                 href={EXTENSION_ZIP_URL}
                 download="career-copilot-chrome-extension.zip"
-                className="text-[14px] font-medium px-3 py-2 rounded-xl bg-ink text-white inline-flex items-center gap-1.5"
+                className="text-[14px] font-medium px-3 py-2 rounded-xl bg-accent text-white inline-flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" /> Download zip
               </a>

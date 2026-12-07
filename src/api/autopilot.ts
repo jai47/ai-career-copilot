@@ -1,4 +1,4 @@
-import { apiDelete, apiGet, apiGetBytes, apiPatch, apiPost, API_URL } from './client';
+import { apiDelete, apiGet, apiGetBytes, apiPatch, apiPost, apiPut, API_URL } from './client';
 import type {
   ApplyPacketResponse,
   AutopilotChatRequest,
@@ -15,8 +15,11 @@ import type {
   MasterResumeListResponse,
   MasterResumeUpdate,
   MessagePackResponse,
+  MockTurnResponse,
   OfferCompareRequest,
   OfferCompareResponse,
+  OfferTerms,
+  OfferTermsResponse,
   PatternsResponse,
   ProjectScoreRequest,
   ProjectScoreResponse,
@@ -93,6 +96,43 @@ export function generateInterviewPack(token: string, applicationId: string, sign
 
 export function runReplyCoach(token: string, payload: ReplyCoachRequest, signal?: AbortSignal) {
   return apiPost<ReplyCoachResponse>(token, '/autopilot/reply-coach', payload, signal);
+}
+
+export function submitMockAnswer(
+  token: string,
+  applicationId: string,
+  payload: { question_index: number; answer: string },
+  signal?: AbortSignal,
+) {
+  return apiPost<MockTurnResponse>(
+    token,
+    `/autopilot/applications/${applicationId}/mock-turn`,
+    payload,
+    signal,
+  );
+}
+
+export function getOfferTerms(token: string, applicationId: string, signal?: AbortSignal) {
+  return apiGet<OfferTermsResponse>(
+    token,
+    `/autopilot/applications/${applicationId}/offer-terms`,
+    undefined,
+    signal,
+  );
+}
+
+export function saveOfferTerms(
+  token: string,
+  applicationId: string,
+  payload: OfferTerms,
+  signal?: AbortSignal,
+) {
+  return apiPut<OfferTermsResponse>(
+    token,
+    `/autopilot/applications/${applicationId}/offer-terms`,
+    payload,
+    signal,
+  );
 }
 
 export function compareOffers(token: string, payload: OfferCompareRequest, signal?: AbortSignal) {
